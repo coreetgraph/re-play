@@ -94,6 +94,12 @@ Taken on a demo project built with shots from the open movie *Cosmos Laundromat*
 [cosmoslaundromat.org](https://www.cosmoslaundromat.org), CC-BY 4.0). No client shot. The screenshots show the French
 interface; the English one is identical.
 
+![One timeline](docs/captures/08_timeline.png)
+One timeline: the playlist, the sound track and the loupe of neighbouring frames.
+
+![Conforming in the timeline](docs/captures/09_conformation.png)
+Conforming: the edit's shots linked, trimmed and synced in the timeline.
+
 ![Review with a drawing and a note](docs/captures/03_revue.png)
 A review: a drawing on the image, a note, and the feedback thread on the right.
 

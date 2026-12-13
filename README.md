@@ -98,6 +98,12 @@ re-play est distribué sous licence [Apache 2.0](LICENSE) ; son code source n'es
 Faites sur un projet de démonstration monté avec des plans du film libre *Cosmos Laundromat* (© Blender Foundation,
 [cosmoslaundromat.org](https://www.cosmoslaundromat.org), CC-BY 4.0). Aucun plan de client n'y figure.
 
+![Une seule timeline](docs/captures/08_timeline.png)
+Une seule timeline : la playlist, la piste son et la loupe des images voisines.
+
+![Conformation dans la timeline](docs/captures/09_conformation.png)
+La conformation : les plans du montage reliés, rognés et calés dans la timeline.
+
 ![Revue avec un dessin et une note](docs/captures/03_revue.png)
 Une revue : un dessin sur l'image, une note, et le fil des retours à droite.
 
