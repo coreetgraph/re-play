@@ -30,20 +30,26 @@ dans `ACCORD_DE_TEST.md`.
 
 ## 2. Le pack de démonstration
 
-Décompresser `re-play_pack_demo.zip`. Au premier lancement, l'assistant s'ouvre ; sa dernière page propose *Ouvrir le projet
-Demo…*, avec le dossier `Demo`. Par la suite : *Fichier > Ouvrir un projet…*. Le pack contient 3 plans
+Décompresser `re-play_pack_demo.zip`, par exemple dans Téléchargements. Au premier lancement, l'assistant s'ouvre ; si le pack
+est sur le Bureau, dans Téléchargements ou dans Documents, sa dernière page propose *Ouvrir le projet Demo…*. Sinon, et par la
+suite : *Fichier > Projet > Ouvrir un projet…*, puis le dossier `Demo`. Le pack contient 3 plans
 (deux versions vidéo, une séquence d'images, une image et sa référence), quelques images et un montage `Demo.repl`. Les images
 viennent du film libre *Cosmos Laundromat* (© Blender Foundation, cosmoslaundromat.org, licence CC-BY 4.0).
 
-## 3. Cinq choses à essayer
+## 3. Sept choses à essayer
 
 1. Lire : ouvrir `PLAN_010`, lancer la lecture avec la barre d'espace, puis avancer image par image avec les flèches.
 2. Comparer deux versions : sur `PLAN_010`, passer de `v001` à `v002` (touche V pour le panneau des versions, ou Ctrl+↑ /
    Ctrl+↓), puis essayer *Différence* ou *Volet*. Les flèches ↑ / ↓ seules passent au clip précédent ou suivant.
 3. Régler l'image : exposition, gamma et saturation (touches E, G, S, puis glisser), par exemple sur la séquence de `PLAN_020`.
 4. Annoter : dessiner sur une image (touche D), ajouter une note, puis exporter la revue en PDF (menu *Pipeline > Revue*).
-5. Ouvrir une timeline : *Fichier > Ouvrir une timeline (.repl)* avec `Demo.repl`. Ensuite, glisser ses propres médias sur la
+5. Ouvrir une timeline : *Fichier > Ouvrir…* avec `Demo.repl`. Ensuite, glisser ses propres médias sur la
    fenêtre.
+6. Juger d'une touche : sur l'image affichée, F6 valide, F7 à reprendre, F8 vu, F9 CBB, F10 livré (Ctrl+Z pour annuler). Rien
+   n'est envoyé.
+7. Conformer un montage (EDL, OTIO, AAF, XML), si l'on en a un : *Fichier > Importer > Un montage (EDL, OTIO, AAF, XML)…*. Il
+   s'ouvre dans l'espace Montage (Maj+F2) ; le panneau *Préparer*, à gauche de l'image, mène pas à pas (Montage, Médias, Plans
+   VFX, Dispatcher).
 
 ## 4. Envoyer un retour
 

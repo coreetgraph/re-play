@@ -25,10 +25,13 @@ Windows · Mac (Apple silicon) · Linux — English and French — no account, n
 - **Play**: EXR, PNG, ProRes, H.264, 10-bit video with alpha, image sequences, edits (EDL, OTIO, AAF, XML) and 3D files, with
   correct color (OCIO / ACES). Frame by frame, loop, full screen.
 - **Compare**: two versions as a wipe, a difference or a grid; jump from one version to the next with one key.
+- **Follow an edit**: its shots found in the timeline, their brief, their status, and what changes when the editor sends a new
+  version.
 - **Check your shots**: artists can verify their own work with checking tools before sending it.
 - **Review**: verdicts, notes, drawings on the image, PDF export of the review.
 - **Send feedback back** to Kitsu, ShotGrid, a messaging app or a dated delivery. Every connection is optional, and
   nothing leaves without your click.
+- **Prepare a delivery**: the approved version, its client number, a check of the files and a log of what was sent.
 - It works on its own, on a plain folder. No AI is built in: the one you already use plugs in alongside, if you want.
 
 ![A / B comparison, wipe](docs/captures/02_comparaison_ab.png)
@@ -66,6 +69,7 @@ keeps your settings. What changes between versions: [CHANGELOG.md](CHANGELOG.md)
 2. Space: play; ← →: frame by frame; ↑ ↓: previous or next clip; V: clip versions; D: draw; Shift+R: review panel.
 3. The [tester guide](docs/TESTER_GUIDE.md) suggests five things to try with a demo pack.
 4. The whole process (ingest, checking, review, profiles, connecting an AI): [How re-play works](docs/HOW_IT_WORKS.md).
+5. Every feature, one by one: [the full manual](docs/NOTICE.md) (in French).
 
 ## Give feedback, report a problem
 

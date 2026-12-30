@@ -47,6 +47,8 @@ cd "<dossier de re-play>/frontend_ui"
 
 Fait par une session Claude Code sur le Mac, branche `feat-mac`. Ce qui a été installé, dans cet ordre :
 
+**Depuis le 30/12/2026 : `PySide6==6.11.3` sur Mac** (6.11.0 plante sur un macOS récent au premier curseur d'attente, QTBUG-147602). `build_mac.sh` ne met rien à jour dans un environnement sans pip (uv) : y lancer `uv pip install -r requirements-paquet.txt`, puis vérifier avec `python -c "import PySide6; print(PySide6.__version__)"`.
+
 1. `uv` pour l'utilisateur (`python3 -m pip install --user uv`, sans mot de passe), puis Python 3.14 :
    `uv python install 3.14` et un environnement à part : `uv venv --python 3.14 ~/re-play-venv`.
 2. Dépendances dans ce venv : `PySide6==6.11.0 OpenImageIO opencv-python numpy PyOpenGL PyOpenGL_accelerate opencolorio gazu

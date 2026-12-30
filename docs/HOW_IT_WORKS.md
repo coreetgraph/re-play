@@ -18,7 +18,7 @@ A shot's journey through re-play:
                           (feedback, retakes, AI proposals)
 ```
 
-Version described: 0.9.31 (November 2026).
+Version described: 0.9.55 (December 2026).
 
 ---
 
@@ -101,22 +101,25 @@ Custom profiles are in the `profils/` subfolder of the preferences (*Preferences
 
 *Tools > Ingest: file the shots…* (Ctrl+Shift+I), or right-click a shot in the library > *Ingest into this shot…*.
 
-Ingest takes files from outside (a render, an AI output, something a colleague sent) and **copies** them to the right place in
-the project, with the right name and a new version number.
+Ingest takes files from outside (a render, an AI output, something a colleague sent) and **files** them in the right place in
+the project, with the right name and a new version number: by **hard link** when the file and the project are on the
+**same disk** (the same file in both places, no extra space), otherwise by copy. The *Copy instead of linking* box forces the copy.
 
 1. Choose the project, then add the files (button or drag and drop).
-2. For each file, re-play guesses the **shot** from its name or path (`TRA0020` → `TRA_0020`), and suggests the stage, the next
+2. For each file, re-play guesses the **shot** from its name or path (`DEM0020` → `DEM_0020`), and suggests the stage, the next
    version and the **final name**. Everything can be corrected in the table; a missing shot can be created on the spot.
 3. A **shared note** keeps the context (prompt, setting, who sent it).
-4. **Declare** opens a "source → destination" summary. Nothing is written yet. **Back** to correct, **Declare** to copy.
+4. **Declare** opens a "source → destination" summary. Nothing is written yet. **Back** to correct, **Declare** to file.
 
 What happens next:
 
-- Files are **copied, never moved**, and **nothing is written in the source folder**.
-- The copy goes into a new version (`v003` if `v002` exists); a name already taken gets `_2`, never overwritten.
+- Files are **linked or copied, never moved**, and **nothing is written in the source folder**.
+- With a hard link, editing the original (saving over it) **also changes** the filed version. To keep a frozen version, tick
+  *Copy instead of linking*.
+- The filed file goes into a new version (`v003` if `v002` exists); a name already taken gets `_2`, never overwritten.
 - A `versioninfo.json` sheet keeps the origin and the note; the project keeps a list of declarations
   (`.re-play/declarations.json`).
-- The declarations window lets you correct or cancel. Cancelling deletes nothing: the copy goes to the project's
+- The declarations window lets you correct or cancel. Cancelling deletes nothing: the filed file goes to the project's
   `_corbeille_replay/` folder, where it can be restored.
 
 ### Ingest quality control (QC)
@@ -242,12 +245,48 @@ Code, Codex, Gemini CLI or another command, then *Install the watcher*).
 
 ---
 
+## 6. From a received edit to delivered shots, step by step
+
+When a film arrives as an edit, everything happens in one workspace, **Montage**.
+
+| Word | What it is |
+|---|---|
+| Conform | the received edit, cut into shots, with the media of each shot |
+| VFX shot | a shot to work on, marked with *Mark VFX* |
+| Brief | what to do on the shot: text, drawings, client references |
+| Dispatch | create the shots on disk (and in Kitsu, ShotGrid…) with their brief |
+| V000 | the shot without effects, never modified |
+| Layer | a step (Plate, Comp, Still…) placed above the edit, one track per step |
+
+1. **Open the edit** (Montage workspace): EDL, OTIO or AAF, or just the editor's video (*No EDL: start from the editor's video*).
+2. **Mark and name** the VFX shots.
+3. **Write the brief** of each shot, right of the image. A shot without a brief is not ready.
+4. **Dispatch the shots**: tick those that are ready. Next: *Work tracking*, which shows progress, questions and approvals to give.
+5. **Watch**: each new version becomes a layer, aligned on the shot. Right-click the layer clip: approve or retake.
+6. **Follow**: the banner above the timeline counts shots by status (to write, brief, AI, to watch, approved…); a click selects them.
+7. **Deliver**: select the approved shots, then prepare a delivery: a dated folder, its README and a draft email. Nothing is sent.
+
+Without AI the path is the same: the work is done in Nuke, After Effects or anything else, and the filed versions show up as layers.
+
+**Master shot and the shots that follow it.** A finished shot can be the model for others. In a shot's brief, *Master shot* sets that model (approved
+shots first); right-click several shots: *Follow a master shot*. The master's clip shows an "M", a following shot shows its master's name. At
+dispatch, the following shot receives the master's name and the path of its media: the approved version, otherwise the latest one, otherwise the media in the
+edit; nothing is copied. If another version of the master is approved later, the brief and the work tracking say so, and nothing restarts by itself.
+
+**The editor sends a new version.** *Film* panel > *Update the edit…* (or drop the new edit: re-play asks whether it is a new version). An edit
+or just a video: without timecode, the images are compared. The preview shows in the timeline what is moved, shorter, longer or new, and the
+list of removed shots. A hatched "?" clip is decided with a click. *Apply*: names, briefs, drawings, layers and approvals follow; the old edit is
+saved and stays in *Recent edits*. *Cancel*: nothing has been written. Afterwards, the *To check* chip finds the shots that need a look, for example
+an approved shot whose duration has changed.
+
+---
+
 ## Summary
 
 | Step | Where | What is written |
 |---|---|---|
 | Understanding projects | Preferences > Projects | a profile, in the preferences (nothing in the project) |
-| Ingest | Tools > Ingest: file the shots… | a copy in a new version, its sheet, the QC report |
+| Ingest | Tools > Ingest: file the shots… | a link or a copy in a new version, its sheet, the QC report |
 | Check | review panel, Check tab | nothing |
 | Review | review panel, 4 steps | `_revue/` in the shot's folder |
 | Publish / Deliver | step 4 of the review | in Kitsu / ShotGrid or in a delivery folder, **after confirmation** |

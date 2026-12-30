@@ -26,10 +26,13 @@ Windows · Mac (puce Apple) · Linux — français et anglais — sans compte, s
 - **Lire** : EXR, PNG, ProRes, H.264, vidéo 10 bits avec alpha, séquences d'images, montages (EDL, OTIO, AAF, XML) et fichiers
   3D, avec la couleur juste (OCIO / ACES). Image par image, boucle, plein écran.
 - **Comparer** : deux versions en volet, en différence ou en mosaïque ; passer d'une version à l'autre d'une touche.
+- **Suivre un montage** : les plans retrouvés dans la timeline, leur brief, leur statut, et ce qui change quand le monteur renvoie
+  une version.
 - **Vérifier ses plans** : le graphiste contrôle son travail avec des outils de vérification avant de l'envoyer.
 - **Donner son avis** : verdicts, notes, dessins sur l'image, export PDF de la revue.
 - **Renvoyer l'avis** vers Kitsu, ShotGrid, une messagerie ou un envoi daté. Chaque lien est facultatif, et rien ne
   part sans ton clic.
+- **Préparer un envoi** : la version validée, son numéro client, un contrôle des fichiers et un registre de ce qui est parti.
 - Il marche seul, sur un simple dossier. Aucune IA n'est intégrée : celle que tu utilises déjà se branche à côté, si tu le veux.
 
 ![Comparaison A / B en volet](docs/captures/02_comparaison_ab.png)
@@ -69,6 +72,7 @@ par-dessus l'ancienne et garde les réglages. Ce qui change d'une version à l'a
    Maj+R : panneau de revue.
 3. Le [guide du testeur](docs/GUIDE_TESTEUR.md) propose cinq choses à essayer avec un pack de démonstration.
 4. Tout le parcours (ingest, vérification, revue, profils, brancher une IA) : [Comment marche re-play](docs/COMMENT_CA_MARCHE.md).
+5. Toutes les fonctions, une par une : [la notice](docs/NOTICE.md).
 
 ## Donner un avis, signaler un problème
 

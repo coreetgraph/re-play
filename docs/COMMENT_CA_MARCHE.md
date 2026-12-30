@@ -18,7 +18,7 @@ Le parcours d'un plan dans re-play :
                                (retours, reprises, propositions de l'IA)
 ```
 
-Version décrite : 0.9.31 (novembre 2026).
+Version décrite : 0.9.55 (décembre 2026).
 
 ---
 
@@ -27,11 +27,12 @@ Version décrite : 0.9.31 (novembre 2026).
 re-play doit savoir **comment les projets sont rangés sur le disque** : où est un projet, où sont les plans, les versions,
 les étapes (Layout, 3D, Comp…). C'est le rôle du **profil de studio**, un petit fichier de réglages.
 
-### Trois façons de travailler
+### Quatre façons de travailler
 
 | Profil | Pour qui | Ce que re-play comprend |
 |---|---|---|
 | **Vierge (simple lecteur)** | une personne seule, des dossiers en vrac | rien d'imposé : on ouvre des dossiers et on lit des médias. Pas de plans, pas de versions automatiques. |
+| **Simple (proposé par re-play)** | qui démarre sans rangement à lui | `Shots/<séquence>/<plan>/Renders/<étape>/v001`. Au premier « Nouveau projet » fait avec le profil Vierge, re-play propose d'abord de ranger comme les projets déjà présents (« Comme « FilmA » ») ; sans projet à imiter, c'est « Simple » ; les dossiers en vrac restent dans la liste. Pour revenir : *Préférences > Projets*. |
 | **Prism** | un studio qui range ses projets avec Prism | toute l'arborescence Prism : séquences, plans, étapes, versions, statuts. |
 | **Profil perso** (« Deviné — … ») | un studio avec sa propre organisation | re-play regarde un projet existant, devine sa structure, la montre, et l'enregistre comme profil. |
 
@@ -103,23 +104,27 @@ Les profils perso sont dans le sous-dossier `profils/` des préférences (*Préf
 
 *Outils > Ingest : ranger les plans…* (Ctrl+Maj+I), ou clic droit sur un plan dans la bibliothèque > *Ingest dans ce plan…*.
 
-L'ingest prend des fichiers venus de dehors (un rendu, une sortie d'IA, un envoi d'un collègue) et les **copie** à la bonne
-place du projet, avec le bon nom et un nouveau numéro de version.
+L'ingest prend des fichiers venus de dehors (un rendu, une sortie d'IA, un envoi d'un collègue) et les **range** à la bonne
+place du projet, avec le bon nom et un nouveau numéro de version : par **lien dur** quand le fichier et le projet sont sur le
+**même disque** (le même fichier aux deux endroits, sans place en plus), sinon par copie. La case *Copier au lieu de lier*
+force la copie.
 
 1. Choisir le projet, puis ajouter les fichiers (bouton ou glisser-déposer).
-2. Pour chaque fichier, re-play devine le **plan** d'après le nom ou le chemin (`TRA0020` → `TRA_0020`), et propose l'étape,
+2. Pour chaque fichier, re-play devine le **plan** d'après le nom ou le chemin (`DEM0020` → `DEM_0020`), et propose l'étape,
    la version suivante et le **nom final**. Tout se corrige dans le tableau ; un plan manquant se crée sur place.
 3. Une **note commune** garde le contexte (prompt, réglage, qui l'a envoyé).
 4. **Déclarer** ouvre un récapitulatif « source → destination ». Rien n'est encore écrit. **Retour** pour corriger,
-   **Déclarer** pour copier.
+   **Déclarer** pour ranger.
 
 Ce qui se passe ensuite :
 
-- Les fichiers sont **copiés, jamais déplacés**, et **rien n'est écrit dans le dossier d'origine**.
-- La copie va dans une nouvelle version (`v003` si `v002` existe) ; un nom déjà pris reçoit `_2`, jamais d'écrasement.
+- Les fichiers sont **liés ou copiés, jamais déplacés**, et **rien n'est écrit dans le dossier d'origine**.
+- Avec un lien dur, retoucher l'original (l'enregistrer par-dessus) **change aussi** la version rangée. Pour garder une
+  version figée, cocher *Copier au lieu de lier*.
+- Le fichier rangé va dans une nouvelle version (`v003` si `v002` existe) ; un nom déjà pris reçoit `_2`, jamais d'écrasement.
 - Une fiche `versioninfo.json` garde la provenance et la note ; le projet tient la liste des déclarations
   (`.re-play/declarations.json`).
-- *Déclarations…* permet de corriger ou d'annuler. Annuler ne supprime rien : la copie part dans `_corbeille_replay/` du
+- *Déclarations…* permet de corriger ou d'annuler. Annuler ne supprime rien : le fichier rangé part dans `_corbeille_replay/` du
   projet, d'où elle se restaure.
 
 ### Le contrôle qualité (QC) de l'ingest
@@ -161,7 +166,7 @@ Le panneau suit **4 étapes**, affichées en haut (vert = fait, bleu = en cours,
    différence). Une version regardée plus d'une seconde est marquée « vu ».
 2. **Notes** : une note par version, avec l'image dessinée si besoin (touche D : main levée, flèche, cadre, texte). Le fil
    garde tout l'historique.
-3. **Verdict** : *Valider*, *À reprendre*, *Retenir* ou *Note seule* ; les autres statuts du projet en petites pastilles.
+3. **Verdict** : *Valider*, *À reprendre*, *Retenir cette version* ou *Ajouter la note* (note seule, sans verdict) ; les autres statuts du projet en petites pastilles.
 4. **Envoi** : le bilan (« 2 validées, 1 à reprendre »), puis :
    - **Publier…** : envoie verdicts et notes vers Kitsu ou ShotGrid. Une fenêtre montre tout avant (plan, version, statut
      posé, note, image) ; rien ne part avant le bouton *Publier*. Pour un plan à reprendre, on choisit pour qui : une
@@ -248,12 +253,49 @@ automatique* : Claude Code, Codex, Gemini CLI ou une autre commande, puis *Insta
 
 ---
 
+## 6. D'un montage reçu aux plans envoyés, pas à pas
+
+Quand un film arrive en montage, tout se fait dans un seul espace, **Montage**.
+
+| Mot | Ce que c'est |
+|---|---|
+| Conformation | le montage reçu, découpé en plans, avec les médias de chaque plan |
+| Plan VFX | un plan à truquer, marqué par *Marquer VFX* |
+| Brief | ce qu'il faut faire sur le plan : texte, dessins, références du client |
+| Dispatcher | créer les plans sur le disque (et chez Kitsu, ShotGrid…) avec leur brief |
+| V000 | le plan sans effet, jamais modifié |
+| Layer | une étape (Plate, Comp, Still…) posée au-dessus du montage, une piste par étape |
+
+1. **Ouvrir le montage** (espace Montage) : EDL, OTIO ou AAF, ou une simple vidéo du monteur (*Sans EDL : partir de la vidéo du monteur*).
+2. **Marquer et nommer** les plans VFX.
+3. **Écrire le brief** de chaque plan, à droite de l'image. Un plan sans brief n'est pas prêt.
+4. **Dispatcher les plans…** : cocher les plans prêts. Ensuite : *Suivi du travail*, où se lisent l'avancement, les questions et les accords à donner.
+5. **Regarder** : chaque nouvelle version devient un layer, calé sur le plan. Clic droit sur le clip du layer : *Valider* ou *à reprendre*.
+6. **Suivre** : le bandeau au-dessus de la timeline compte les plans par état (à écrire, brief, IA, à regarder, validé…) ; un clic les choisit.
+7. **Envoyer** : *Sélectionner les plans validés*, puis *Préparer un envoi : versions validées* : un dossier daté, son LISEZMOI et un brouillon de mail. Rien n'est envoyé.
+
+Sans IA, le parcours est le même : le travail se fait dans Nuke, After Effects ou autre, et les versions rangées arrivent en layers.
+
+**Plan master et déclinaisons.** Un plan réussi peut servir de modèle à d'autres. Un plan peut être désigné comme tel avant d'avoir des déclinaisons : clic droit,
+*Plan master* (la case porte alors le « M », et il est proposé en premier). Dans le brief d'un plan, *Plan master* donne ce modèle (les
+plans validés d'abord) ; au clic droit sur plusieurs plans : *Décliner du plan master*. La case du master porte un « M », celle d'une déclinaison le nom de
+son master. Au dispatch, la déclinaison reçoit le nom du master et le chemin de son média : la version validée, sinon la dernière, sinon le
+média du montage ; rien n'est copié. Si le master est ensuite validé dans une autre version, le brief et le suivi du travail le signalent, sans rien relancer.
+
+**Le monteur renvoie une version.** Panneau *Film* > *Mettre à jour le montage…* (ou glisser le nouveau montage : re-play demande si c'est une
+nouvelle version). Un montage ou une simple vidéo : sans timecode, les images sont comparées. L'aperçu montre dans la timeline ce qui est
+déplacé, plus court, plus long, nouveau, et la liste des plans retirés. Une case hachurée « ? » se décide d'un clic. *Appliquer* : les noms, les
+briefs, les dessins, les layers et les validations suivent ; l'ancien montage est enregistré et reste dans *Montages récents*. *Annuler* : rien
+n'a été écrit. Ensuite, la pastille *À revoir* retrouve les plans à contrôler, par exemple un plan validé dont la durée a changé.
+
+---
+
 ## En résumé
 
 | Étape | Où | Ce qui est écrit |
 |---|---|---|
 | Comprendre les projets | Préférences > Projets | un profil, dans les préférences (rien dans le projet) |
-| Ingest | Outils > Ingest : ranger les plans… | une copie dans une nouvelle version, sa fiche, le rapport QC |
+| Ingest | Outils > Ingest : ranger les plans… | un lien ou une copie dans une nouvelle version, sa fiche, le rapport QC |
 | Vérifier | panneau de revue, onglet Vérifier | rien |
 | Revue | panneau de revue, 4 étapes | `_revue/` dans le dossier du plan |
 | Publier / Envoyer | étape 4 de la revue | chez Kitsu / ShotGrid ou dans un dossier d'envoi, **après confirmation** |

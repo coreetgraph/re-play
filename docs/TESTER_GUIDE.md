@@ -23,19 +23,24 @@ bugs. **Your media is never modified** and **nothing is sent automatically**. Pl
 
 ## 2. Open the demo pack
 
-Unzip `re-play_pack_demo.zip`. On first launch, the setup assistant takes a few clicks; on its last page, click
-**Open the Demo project…** and choose the `Demo` folder. Later: *File > Open a project…*.
+Unzip `re-play_pack_demo.zip`, for example in Downloads. On first launch, the setup assistant takes a few clicks; if the pack
+is on the Desktop, in Downloads or in Documents, its last page offers **Open the Demo project…**. Otherwise, and later:
+*File > Project > Open a project…*, then the `Demo` folder.
 The pack contains 3 shots (two video versions, an image sequence, an image and its reference), a few images and a `Demo.repl`
 edit. The images come from the open movie *Cosmos Laundromat* (© Blender Foundation, cosmoslaundromat.org, CC-BY 4.0).
 
-## 3. Five things to try
+## 3. Seven things to try
 
 1. **Play**: open `PLAN_010` and start playback (space bar); step frame by frame with the arrow keys.
 2. **Compare two versions**: on `PLAN_010`, switch from `v001` to `v002` (key **V**: small versions panel, or **Ctrl+↑** / **Ctrl+↓**),
    then try *Difference* or *Wipe*. (The ↑ / ↓ arrows alone go to the previous / next clip.)
 3. **Adjust the image**: exposure, gamma, saturation (keys E, G, S + drag); look at the sequence in `PLAN_020`.
 4. **Annotate**: draw on a frame (key D), add a note, export the review as a PDF (menu *Pipeline > Review > Export the review as PDF*).
-5. **Open a timeline**: *File > Open a timeline (.repl)…* with `Demo.repl`. Then drag **your own media** onto the window.
+5. **Open a timeline**: *File > Open…* with `Demo.repl`. Then drag **your own media** onto the window.
+6. **Judge with one key**: on the image shown, F6 approves, F7 retake, F8 seen, F9 CBB, F10 delivered (Ctrl+Z to undo). Nothing
+   is sent.
+7. **Conform an edit** (EDL, OTIO, AAF, XML), if you have one: *File > Import > An edit (EDL, OTIO, AAF, XML)…*. It opens in the
+   **Edit** space (Shift+F2); the **Prepare** panel, left of the image, leads step by step (Edit, Media, VFX shots, Distribute).
 
 ## 4. Send feedback
 
